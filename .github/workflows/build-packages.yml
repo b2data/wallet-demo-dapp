@@ -20,7 +20,7 @@ jobs:
         run: |
           echo @b2data:registry=https://npm.pkg.github.com > .npmrc
           echo //npm.pkg.github.com/:_authToken=${{ secrets.REPO_SECRET }} >> .npmrc
-          yarn install
+          yarn install --frozen-lockfile
           rm .npmrc
 
       - name: Build packages
